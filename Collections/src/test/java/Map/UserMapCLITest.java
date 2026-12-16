@@ -13,7 +13,7 @@ import java.util.HashMap;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-public class UserSetCLITest {
+public class UserMapCLITest {
 
 	@TempDir
 	public Path directory;
@@ -26,8 +26,8 @@ public class UserSetCLITest {
 
 	private String runCli(String commands) throws Exception {
 		String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
-		String classes = Path.of(UserSetCLI.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toString();
-		Process process = new ProcessBuilder(java, "-cp", classes, UserSetCLI.class.getName())
+		String classes = Path.of(UserMapCLI.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toString();
+		Process process = new ProcessBuilder(java, "-cp", classes, UserMapCLI.class.getName())
 				.directory(directory.toFile())
 				.redirectErrorStream(true)
 				.start();
@@ -54,7 +54,7 @@ public class UserSetCLITest {
 		try (ObjectInputStream input = new ObjectInputStream(Files.newInputStream(file))) {
 			HashMap<?, ?> users = assertInstanceOf(HashMap.class, input.readObject());
 			UserAccount alice = assertInstanceOf(UserAccount.class, users.get("alice"));
-			assertEquals(UserSetCLI.hashPassword("first"), alice.getPassword());
+			assertEquals(UserMapCLI.hashPassword("first"), alice.getPassword());
 		}
 		String reloaded = runCli("login alice first\ndelete alice\nsave\nexit\n");
 		assertTrue(reloaded.contains("Correct credentials for alice"), reloaded);

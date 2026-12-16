@@ -15,7 +15,7 @@ import java.util.Scanner;
  * A Command Line Interface for a map of users
  */
 
-public class UserSetCLI {
+public class UserMapCLI {
 
 	private static final String USER_FILE = "src/main/resources/Map/users.ser";
 	private static HashMap<String, UserAccount> users;
