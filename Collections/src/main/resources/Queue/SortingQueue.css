@@ -1,0 +1,36 @@
+.root{
+	-fx-background-color: rgba(35, 200, 245, .4);
+	-fx-text-fill: blue;
+	-fx-font-size: 14pt;
+}
+
+.bordered{
+	-fx-border-color: black;
+	-fx-border-width: 2;
+}
+
+.queueBox {
+	-fx-border-color: lightgrey black lightgrey black;
+	-fx-border-width: 2;
+	-fx-border-style: dashed;
+	-fx-max-width: 150;
+	-fx-pref-width: 150;
+	-fx-max-height: 500;
+	-fx-pref-height: 500;
+	-fx-alignment: center;
+}
+
+.bucket {
+	-fx-border-color: white teal teal teal;
+	-fx-border-bottom-width: 2;
+	-fx-pref-width: 150;
+	-fx-pref-height: 200;
+	-fx-alignment: bottom-center;
+}
+
+.drop-button {
+	-fx-background-color: rgba(250, 250, 250, .7);
+	-fx-background-radius: 10px;
+	-fx-border-radius: 10px;
+	-fx-pref-width: 80;
+}

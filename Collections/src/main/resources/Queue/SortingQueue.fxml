@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane fx:id="mainBP" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="900.0" stylesheets="@SortingQueue.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Queue.SortingQueueController">
+   <center>
+      <GridPane alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="907.0" BorderPane.alignment="CENTER">
+         <columnConstraints>
+            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" />
+            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" />
+            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints fillHeight="false" maxHeight="-Infinity" minHeight="-Infinity" valignment="CENTER" vgrow="NEVER" />
+            <RowConstraints maxHeight="312.0" minHeight="-Infinity" prefHeight="250.0" valignment="CENTER" vgrow="ALWAYS" />
+         </rowConstraints>
+         <children>
+            <VBox fx:id="redBox" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" styleClass="bucket" GridPane.rowIndex="1" />
+            <VBox fx:id="greenBox" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" styleClass="bucket" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <VBox fx:id="blueBox" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" styleClass="bucket" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <Button fx:id="redButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addToBucket" style="-fx-text-fill: red;" styleClass="drop-button" text="Red" textAlignment="CENTER" />
+            <Button fx:id="greenButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addToBucket" style="-fx-text-fill: green;" styleClass="drop-button" text="Green" textAlignment="CENTER" GridPane.columnIndex="1" />
+            <Button fx:id="blueButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#addToBucket" style="-fx-text-fill: blue;" styleClass="drop-button" text="Blue" textAlignment="CENTER" GridPane.columnIndex="2" />
+         </children>
+      </GridPane>
+   </center>
+   <bottom>
+      <Label fx:id="resultLbl" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="27.0" />
+         </font>
+         <BorderPane.margin>
+            <Insets bottom="10.0" />
+         </BorderPane.margin>
+      </Label>
+   </bottom>
+</BorderPane>
