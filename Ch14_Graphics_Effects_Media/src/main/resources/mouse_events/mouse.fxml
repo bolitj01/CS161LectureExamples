@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mouse_events.MouseController">
+   <center>
+      <Pane fx:id="pane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#test" onMouseDragged="#addPoint" onMousePressed="#newPolygon" prefHeight="600.0" prefWidth="600.0" />
+   </center>
+   <top>
+      <TextField fx:id="colorTxt" alignment="CENTER" promptText="Named Color Here" BorderPane.alignment="CENTER" />
+   </top>
+</BorderPane>
